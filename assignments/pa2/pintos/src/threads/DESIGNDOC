@@ -23,7 +23,7 @@ None.
 >> `struct' member, global or static variable, `typedef', or
 >> enumeration.  Identify the purpose of each in 25 words or less.
 
-Planned startup record in userprog/process.c:
+Startup record in userprog/process.c:
 
 struct process_start
   {
@@ -34,10 +34,9 @@ struct process_start
 command_page: Kernel copy of the command line, limited to one page.
 status: Shared load and exit record.
 
-An argc-entry pointer array on the heap will hold tokens, then their
-user-stack addresses. The child will free the array, command page, and
-startup record before entering user mode or on failure. Large arrays
-will stay off the small kernel stack.
+An argc-entry heap array holds tokens, then their user-stack addresses.
+The child frees the array, command page, and startup record before
+entering user mode or on failure. Large arrays stay off the kernel stack.
 
 ---- ALGORITHMS ----
 
@@ -46,8 +45,8 @@ will stay off the small kernel stack.
 >> How do you avoid overflowing the stack page?
 
 The command must end with a NUL within 4,096 bytes. Empty or all-space
-commands will fail. A scan before tokenizing will count N arguments and
-S string bytes, including terminators. Repeated spaces add no arguments.
+commands fail. A scan before tokenizing counts N arguments and S string
+bytes, including terminators. Repeated spaces add no arguments.
 
 Before allocating the pointer array or writing the stack, check:
 
@@ -92,7 +91,7 @@ This keeps command syntax out of privileged kernel code.
 >> `struct' member, global or static variable, `typedef', or
 >> enumeration.  Identify the purpose of each in 25 words or less.
 
-Planned records in userprog/process.h:
+Shared child record in userprog/process.c:
 
 struct child_status
   {
@@ -117,7 +116,7 @@ ref_lock: Protects the shared reference count.
 refs: Parent and child ownership references; initially two.
 elem: Links the record into the parent's child list.
 
-Planned descriptor record in userprog/syscall.c:
+Descriptor record in userprog/syscall.c:
 
 struct fd_entry
   {
@@ -130,7 +129,7 @@ fd: Process-local descriptor number, starting at two.
 file: Open file handle with its own offset.
 elem: Links the entry into open_files.
 
-Planned USERPROG members of struct thread:
+USERPROG members of struct thread:
 
 struct list children;
 struct child_status *own_status;
@@ -150,56 +149,57 @@ process_name: Full program name without arguments.
 exit_status: Process result; initialized to -1 for abnormal termination.
 is_user_process: Marks user processes for termination output.
 
-Planned global in userprog/syscall.c:
+Global in userprog/syscall.c:
 
 struct lock filesys_lock;
 
 filesys_lock: Serializes filesystem calls and executable loading.
 
-init_thread() will initialize the lists, pointers, counter, exit status,
-and user-process flag before the thread becomes ready. Shared records
-and FD nodes will use heap storage.
+init_thread() initializes the lists, pointers, counter, exit status, and
+user-process flag before the thread becomes ready. Shared records and
+FD nodes use heap storage.
 
 >> B2: Describe how file descriptors are associated with open files.
 >> Are file descriptors unique within the entire OS or just within a
 >> single process?
 
-Each process will own a list of fd_entry records. open() will create
-a file handle and assign a descriptor starting at two. Numbers are local
-to the process; zero and one are reserved for keyboard and console I/O.
+Each process owns a list of fd_entry records. open_file() first checks
+next_fd and allocates a node, then calls filesys_open() under filesys_lock.
+A failed open frees the node. Success installs the handle and assigns a
+descriptor starting at two. Numbers are local to the process; zero and
+one are reserved for keyboard and console I/O.
 
-Children will start with empty lists. Each open gets its own handle and
-offset, even for the same file. close() will remove the entry, close the
-handle, and free the node. Exit will close all remaining entries.
-
-If entry allocation fails, close the new handle and return -1. Reject
-next_fd values above INT_MAX before converting to int.
+Children start with empty lists. Each open gets its own handle and offset,
+even for the same file. close() removes the entry, closes the handle, and
+frees the node. Exit closes all remaining entries. Values above INT_MAX
+are rejected before next_fd is converted to int.
 
 ---- ALGORITHMS ----
 
 >> B3: Describe your code for reading and writing user data from the
 >> kernel.
 
-Checked copies will fetch the syscall number and its exact number of
-32-bit arguments from f->esp. Unknown calls and invalid user addresses
-will terminate the process with status -1.
+copy_user() fetches the syscall number and its exact number of 32-bit
+arguments from f->esp. Unknown calls and invalid user addresses terminate
+the process with status -1.
 
-The dispatcher will support all 13 required calls. String arguments will
-be copied into kernel memory. Calls with return values will store them
-in saved eax; halt() and exit() will not return.
+The dispatcher supports all 13 required calls. String arguments are
+copied into kernel memory. Calls with return values store them in saved
+eax; halt() and exit() do not return.
 
 For each nonempty buffer at U, first check U != 0, U < PHYS_BASE, and
 size <= PHYS_BASE - U. This avoids a wrapped end address. Then check
 and copy one page fragment at a time.
 
-The proposed pagedir_user_page() will use lookup_page() once to check
-PTE_P and PTE_U and return the mapped kernel alias. Copy-out will also
-require PTE_W. memcpy will use that alias. String copies will check each
-page and stop at NUL or the length limit.
+pagedir_user_page() uses lookup_page() once to check PTE_P and PTE_U and
+return the mapped kernel alias. Copy-out also requires PTE_W. copy_user()
+uses memcpy through that alias. copy_string() checks each page and stops
+at NUL or its one-page length limit.
 
-read() and write() will check the whole buffer before I/O, then use a
-page-sized heap buffer for file transfers. Hold filesys_lock only during
-filesystem calls; copy user data and wait for keyboard input outside it.
+read() and write() check the whole buffer before I/O, then allocate a
+page-sized kernel bounce buffer for file transfers. Hold filesys_lock
+only during filesystem calls; copy user data and wait for keyboard input
+outside it.
 For small console writes, copy the whole message and call putbuf() once,
 even if the source spans two pages. Larger writes can use bounded chunks.
 Descriptor zero uses input_getc(); descriptor one uses the console.
@@ -222,29 +222,30 @@ A single copy of 4,096 bytes needs one inspection if page-aligned, two
 otherwise. Two bytes also need one or two, depending on whether they
 cross a page boundary.
 
-Our read/write plan checks the full buffer, then copies it with checks.
+read() and write() check the full buffer, then copy it with checks.
 These two passes need two to four inspections for either size. PTE_W is
 checked in the same lookup. A zero-byte buffer needs none.
 
 Keeping the first pass's translations could reduce the count to one or
-two. We will repeat the checks to avoid storing translations for a large
+two. We repeat the checks to avoid storing translations for a large
 buffer. A single pass that checks each byte instead would need 4,096 or
 two lookups.
 
 >> B5: Briefly describe your implementation of the "wait" system call
 >> and how it interacts with process termination.
 
-process_wait(pid) will search the caller's direct-child list. A missing
+process_wait(pid) searches the caller's direct-child list. A missing
 record returns -1. Remove a matching record before waiting so a second
 wait on the same child fails.
 
 Keep the parent's reference while waiting on exit_done. After waking,
 read exit_status, drop the reference, and return the result. The user
-wait call and the initial kernel thread will use process_wait().
+wait call and the initial kernel thread use process_wait().
 
-The child will clean up before storing its result and signaling exit_done.
-An earlier signal is saved, so waiting after exit will not block. Only
-the status record survives; the child's resources are freed on exit.
+The child closes its files and destroys its address space before storing
+its result and signaling exit_done. An earlier signal is saved, so waiting
+after exit does not block. The scheduler frees the thread page; the
+parent retains only the status record.
 
 exit(status) stores the supplied result; exceptions use -1. Print the
 full program name without arguments once as "%s: exit(%d)\n" before
@@ -264,22 +265,23 @@ freeing the name. Kernel threads and halt() print no such message.
 >> paragraphs, describe the strategy or strategies you adopted for
 >> managing these issues.  Give an example.
 
-Copy helpers will return failure to the caller. Syscalls will copy
-arguments and filenames and check buffers before taking filesys_lock.
-Each handler will have one cleanup path to release locks, free temporary
-buffers, and close handles not yet added to the FD list. It will then
-return an error or exit(-1) for an invalid user address.
+copy_user() and check_buffer() return false on invalid memory. Their
+callers release temporary buffers before process_terminate(-1).
+copy_string() owns its copy page: it frees that page before terminating
+on a bad address, and returns NULL on allocation or length failure.
+String copying precedes filesystem locks and FD-node allocation.
 
 For example, read() checks its descriptor and destination, allocates a
-heap page, reads into it under filesys_lock, and unlocks before copying
+kernel page, reads into it under filesys_lock, and unlocks before copying
 to the user buffer. If that copy fails, free the page before exit(-1).
 Normal returns and allocation failures also pass through cleanup.
 
-Reject file sizes and seek positions outside signed off_t range before
-conversion. For invalid descriptors, read(), write(), and filesize()
-return -1, tell() returns (unsigned) -1, and close() and seek() do nothing.
+create() rejects sizes above INT_MAX minus the sector-rounding margin;
+seek() ignores positions above INT_MAX before signed off_t conversion.
+For invalid descriptors, read(), write(), and filesize() return -1,
+tell() returns (unsigned) -1, and close() and seek() do nothing.
 Reading stdout or writing stdin returns -1; close() on 0 or 1 does
-nothing. Process exit will free all installed resources as described
+nothing. Process exit frees all installed resources as described
 in B5 and B8.
 
 ---- SYNCHRONIZATION ----
@@ -289,25 +291,27 @@ in B5 and B8.
 >> loading.  How does your code ensure this?  How is the load
 >> success/failure status passed back to the thread that calls "exec"?
 
-Before thread_create(), copy the command and allocate the startup and
-child-status records. Initialize both semaphores to zero and give parent
-and child one reference each. Add the status to the parent's child list.
-If creation fails, unlink and directly free both records and the command
-page; no child exists to release the reserved reference.
+process_execute() copies the command and allocates the startup and
+child-status records. It initializes both semaphores to zero, reserves
+one reference for each owner, and adds the status to the parent's list.
+Creation failure unlinks and directly frees both records and the command
+page, because no child exists to release the reserved reference.
 
-The child will set pid from thread_tid() before reporting loading. Under
-filesys_lock, open the executable and deny writes. Report success only
-after ELF loading and the full argument stack succeed. Retain the open
-executable until cleanup; closing it releases its deny-write claim.
+The child sets pid from thread_tid() before reporting loading. load()
+holds filesys_lock while opening the executable, denying writes, reading
+ELF segments, checking the mapped entry address, and mapping the stack.
+The child then constructs argv. Only after both steps succeed does it
+set load_ok and load_reported and signal load_done. The executable stays
+open until cleanup; file_close() releases its deny-write claim.
 
-On failure, clean up the partial process before reporting load_ok=false.
-In either case, write load_ok, set load_reported, then signal load_done.
-The exit path will report failure if loading has not been reported yet.
-The parent waits for load_done and returns the pid on success. On
-failure, it removes the record, drops its reference, and returns -1.
+Failure enters process_exit(), which frees resources and signals
+exit_done before reporting load_ok=false through load_done. A child that
+has not reported loading sets load_reported before that signal. The
+parent waits for load_done, returns the pid on success, or removes the
+failed record, drops its reference, and returns -1.
 
-Hold neither filesys_lock nor ref_lock while waiting. The child will
-retain its status reference until sema_up(load_done) returns.
+Neither filesys_lock nor ref_lock is held while waiting. The child keeps
+its reference through both semaphore signals before status_put().
 
 >> B8: Consider parent process P with child process C.  How do you
 >> ensure proper synchronization and avoid race conditions when P
@@ -316,21 +320,21 @@ retain its status reference until sema_up(load_done) returns.
 >> terminates without waiting, before C exits?  After C exits?  Are
 >> there any special cases?
 
-Parent and child will each own one status reference. ref_lock will
-protect the count. The last owner releases the lock, then frees the
-record. Neither owner uses it after dropping its reference.
+Parent and child each own one status reference. ref_lock protects the
+count. The last owner releases the lock, then frees the record. Neither
+owner uses it after dropping its reference.
 
     P waits first:  P sleeps on exit_done; C cleans up and signals.
     C exits first: C leaves a stored signal for P's later wait.
     P exits first: P drops its reference; C later frees the record.
     C then P exit: P frees the record during its own cleanup.
 
-Children will hold no parent-thread pointer and will not be adopted.
+Children hold no parent-thread pointer and are not adopted.
 Removing the record at wait enforces one wait per direct child. B7
 covers failed loads and thread creation.
 
-Before signaling exit_done, the child will close files, release its own
-child records, and destroy its address space. Clear pagedir, activate
+Before signaling exit_done, the child closes files, releases its own
+child records, and destroys its address space. Clear pagedir, activate
 the kernel directory, then destroy the old directory. Keep the child's
 status reference until its semaphore calls return.
 
@@ -358,12 +362,12 @@ Entries are easy to close and free; separate handles keep independent
 offsets. Lookup takes linear time. A table would be faster but would
 need a capacity limit or resizing.
 
-Closed numbers will not be reused. If the wide counter exceeds INT_MAX,
-open() will fail rather than wrap.
+Closed numbers are not reused. If the wide counter exceeds INT_MAX,
+open() fails rather than wrapping.
 
 >> B11: The default tid_t to pid_t mapping is the identity mapping.
 >> If you changed it, what advantages are there to your approach?
 
-We will keep pid equal to the process thread's tid. Each process has
-one thread, so no separate PID allocator is needed. Membership in the
+pid equals the process thread's tid. Each process has one thread, so no
+separate PID allocator is needed. Membership in the
 parent's child list determines whether wait() may use that pid.

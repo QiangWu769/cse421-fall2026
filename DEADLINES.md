@@ -1,6 +1,6 @@
 # Deadlines and Submission Checklists
 
-Based on the supplied CSE 421/521 Fall 2026 Project 1 and Project 2 assignment and submission instructions. Last updated: **2026-11-21**.
+Based on the supplied CSE 421/521 Fall 2026 Project 1 and Project 2 assignment and submission instructions. Last updated: **2026-12-09**.
 
 **Time zone:** the Phase 1 Autolab screenshot confirms EDT (UTC-04:00). Remaining deadlines use Buffalo's **America/New_York** local time. Every deadline below is in 2026 at **23:59**. Official course announcements and platform instructions take precedence; update this file and [deadlines.json](deadlines.json) if the course publishes changes.
 
@@ -22,7 +22,7 @@ Project 2 has a separate grading scale: **10% design document and 90% implementa
 | Project 2 deliverable | Deadline in America/New_York | Weight within Project 2 | Format and platform | Status |
 |---|---|---:|---|---|
 | Design document | 2026-11-23 23:59 EST | 10% | PDF, UBLearns | Eight-page proposal; wording revised November 21; submission unconfirmed |
-| Complete source tree | 2026-12-11 23:59 EST | 90% | Complete source tree, course Autolab | Implementation not started; tests not run |
+| Complete source tree | 2026-12-11 23:59 EST | 90% | Complete source tree, course Autolab | Implemented December 9; 80/80, 6/6 and archive rebuild verified; submission unconfirmed |
 
 ## Phase 1: Alarm Clock
 
@@ -191,7 +191,7 @@ See [PHASE3-REPORT.md](assignments/pa1/reports/PHASE3-REPORT.md) for individual 
 
 **Complete source due December 11 at 23:59 EST | 90% | Course Autolab**
 
-Project 2 is independent of Project 1. Work is kept in the separate [PA2 directory](assignments/pa2/README.md). The eight-page [design proposal PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf) was prepared on November 13 and revised for shorter, clearer wording on November 21. It retains the `userprog.tmpl` format and all questions A1-A4 and B1-B11. The assignment requests the editable document at `assignments/pa2/pintos/src/threads/DESIGNDOC`, even though compilation and most implementation work belong in `userprog/`.
+Project 2 is independent of Project 1. Work is kept in the separate [PA2 directory](assignments/pa2/README.md). The eight-page [design proposal PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf), prepared November 13 and revised November 21, is retained as the earlier proposal. The source [DESIGNDOC](assignments/pa2/pintos/src/threads/DESIGNDOC) is updated for the December 9 implementation and covers all 15 original questions. Compilation and most implementation work belong in `userprog/`.
 
 The assignment's explicit design deadline is November 23; its less specific "three weeks before" wording does not match the December 11 source deadline. No replacement date has been supplied. Both deadlines use EST (UTC-05:00): November 24 at 04:59 UTC for the PDF and December 12 at 04:59 UTC for source.
 
@@ -202,17 +202,18 @@ Required implementation:
 - Implement `halt`, `exit`, `exec`, `wait`, `create`, `remove`, `open`, `filesize`, `read`, `write`, `seek`, `tell`, and `close`.
 - Synchronize executable loading and process waiting; support direct-child checks, one wait per child, and cleanup when either parent or child exits first.
 - Give each process independent file descriptors, synchronize every file-system access, and deny writes to an executable while its process runs.
-- Pass all 76 official tests: 28 syscall-functionality, 34 syscall-robustness, one no-VM, and 13 base-file-system tests. Run `make check` and `make grade` from the `userprog/build` directory once implementation is ready.
+- Run all 80 `make check` cases. The grading rubrics include 76: 28 syscall-functionality, 34 syscall-robustness, one no-VM, and 13 base-file-system tests. Run `make grade` from `userprog/build` to inspect the local rubric result.
 
 Preparation and submission checklist:
 
 - [x] Prepare and review the 15-answer design proposal in the original template format.
 - [ ] Confirm the design PDF submission through UBLearns before November 23 at 23:59 EST.
-- [ ] Implement all required components and record actual test results.
-- [ ] Clean and package the complete source tree, extract it, and verify it compiles.
+- [x] Implement all 13 system calls, argument passing, memory checks, process lifecycle, and file protection.
+- [x] Pass all 80 full-suite cases and all six supplemental groups; local `make grade` reports 100%.
+- [x] Clean and package the complete source tree; independently extract, rebuild and pass all 80 tests again.
 - [ ] Submit through the course's Project 2 Autolab assessment and retain the grading result before December 11 at 23:59 EST.
 
-Implementation has not started. The design and source submission statuses are unconfirmed; no Project 2 test passes or platform grades are recorded.
+Implementation was completed December 9. All 80 full-suite cases and six supplemental groups passed locally; `make grade` reported 100% of the implementation rubric. This is not an Autolab grade or an overall project score. The actual source archive was independently extracted, rebuilt and passed all 80 tests again with local `make grade` at 100%. The [complete source archive](assignments/pa2/submissions/pa2.tar.gz), [checksum](assignments/pa2/submissions/SHA256SUMS), and [implementation report](assignments/pa2/reports/IMPLEMENTATION-REPORT.md) record the verified deliverable and results. Actual design/source submissions and platform grades remain unconfirmed.
 
 ## Check every source submission
 

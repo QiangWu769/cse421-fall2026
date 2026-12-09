@@ -14,8 +14,9 @@ Mirror used to retrieve the same Git commit:
 https://github.com/fghanei/pintos.git
 
 The course Git endpoint refused the connection. The mirror contains the
-exact required commit, which was exported with git archive. All 778 original
-files were checked against their Git blob IDs; no original file was changed.
+exact required commit, which was exported with git archive. At import time,
+all 778 original files were checked against their Git blob IDs. This record
+identifies the starting point, not the current modified implementation.
 
 Added course deliverable:
 pintos/src/threads/DESIGNDOC
@@ -24,4 +25,11 @@ The supplied Project 2 handout names this path for the completed userprog
 template. The Project 1 source tree and design document are separate.
 
 Implementation status:
-Starter kernel. Project 2 functionality has not been implemented or tested.
+Implemented December 9, 2026. The independent PA2 fork modifies nine C/header
+files for user programs, system calls, memory checks and process lifecycle.
+All 80 full-suite cases and six supplemental groups passed locally. Local
+make grade reported 100%. The actual archive was independently extracted and
+rebuilt with GCC 7.5.0 and Bochs 2.6.11; all 80 tests passed again and local
+make grade again reported 100%. These are local results, not an Autolab score.
+The original LICENSE
+and AUTHORS remain intact; the earlier Project 1 tree is separate.

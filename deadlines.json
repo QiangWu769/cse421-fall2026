@@ -160,12 +160,14 @@
         "A1-A4",
         "B1-B11"
       ],
-      "document_note": "The eight-page original-template design proposal was prepared November 13 and revised for shorter, clearer wording on November 21. All 15 questions and the proposed architecture are retained. It is not a record of completed code or passing tests. The assignment explicitly gives November 23; the separate phrase three weeks before does not match the December 11 source deadline. Actual UBLearns submission remains unconfirmed.",
+      "document_note": "The eight-page original-template PDF is the earlier design proposal prepared November 13 and revised November 21. It is retained unchanged. The editable source DESIGNDOC was updated for the December 9 implementation; the PDF has not been regenerated. The original November 23 design deadline and unconfirmed UBLearns submission status are retained.",
       "prepared_date": "2026-11-13",
       "revised_date": "2026-11-21",
       "pages": 8,
       "pdf_format": "original_template",
-      "document_role": "preimplementation_design_proposal"
+      "document_role": "preimplementation_design_proposal",
+      "current_source_document_role": "implementation_design",
+      "source_document_updated_date": "2026-12-09"
     },
     {
       "id": "pa2-source",
@@ -175,13 +177,13 @@
       "due_utc": "2026-12-12T04:59:00Z",
       "project_weight_percent": 90,
       "platform": "Course Autolab",
-      "status": "not_implemented",
-      "source_setup_status": "clean_baseline_prepared",
+      "status": "implemented_verified",
+      "source_setup_status": "independent_implemented_fork",
       "submission_status": "unconfirmed",
       "source_path": "assignments/pa2/pintos/src",
       "compile_directory": "userprog",
       "required_syscalls": 13,
-      "tests_run": false,
+      "tests_run": true,
       "official_tests": {
         "functionality": 28,
         "robustness": 34,
@@ -189,9 +191,45 @@
         "base_file_system": 13,
         "total": 76
       },
-      "completion_scope": "Clean independent Project 2 source baseline and complete design proposal only. Kernel implementation has not started; no build, test-pass, archive-verification, or platform-grade claim is made.",
+      "completion_scope": "All 13 system calls and required user-program components are implemented. All 80 full-suite cases and six supplemental groups passed locally, with make grade at 100% of the implementation rubric. The actual source archive was independently extracted, rebuilt and passed all 80 tests again, with local make grade again at 100%. Actual submission and platform grade remain unconfirmed.",
       "source_revision": "9f013d0930202eea99c21083b71098a0df64be0d",
-      "baseline_original_files_verified": 778
+      "baseline_original_files_verified": 778,
+      "implementation_date": "2026-12-09",
+      "implementation_files_modified": 9,
+      "baseline_match_scope": "All 778 upstream files matched the required commit at import time. The independent PA2 fork now includes implementation changes; baseline verification is a historical import record.",
+      "local_verification": {
+        "date": "2026-12-09",
+        "status": "passed",
+        "full_suite_tests_total": 80,
+        "graded_tests_total": 76,
+        "supplemental_groups_total": 6,
+        "report_path": "assignments/pa2/reports/IMPLEMENTATION-REPORT.md",
+        "full_suite_tests_passed": 80,
+        "graded_tests_passed": 76,
+        "supplemental_groups_passed": 6,
+        "local_rubric_percent": 100,
+        "simulator": "Bochs 2.6.11",
+        "compiler": "GCC 7.5.0"
+      },
+      "archive_path": "assignments/pa2/submissions/pa2.tar.gz",
+      "archive_checksum_path": "assignments/pa2/submissions/SHA256SUMS",
+      "archive_status": "verified",
+      "grading_status": "unconfirmed",
+      "archive_verification": {
+        "date": "2026-12-09",
+        "size_bytes": 267437,
+        "regular_files": 624,
+        "sha256": "daa24aa50973b9a9b2d30ebe11e23c329b25a5fb7148bbabb079c9fca9a940e3",
+        "source_files_match": true,
+        "extracted_rebuild": "passed",
+        "full_suite_tests_total": 80,
+        "report_path": "assignments/pa2/reports/IMPLEMENTATION-REPORT.md",
+        "full_suite_tests_passed": 80,
+        "graded_tests_passed": 76,
+        "local_rubric_percent": 100,
+        "compiler": "GCC 7.5.0",
+        "simulator": "Bochs 2.6.11"
+      }
     }
   ]
 }

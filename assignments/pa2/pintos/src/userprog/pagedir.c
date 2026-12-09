@@ -136,6 +136,23 @@ pagedir_get_page (uint32_t *pd, const void *uaddr)
     return NULL;
 }
 
+/* Translate a user address only when its mapping permits the requested
+   access.  Copying through a kernel alias must not bypass a user PTE's
+   read-only bit. */
+void *
+pagedir_user_page (uint32_t *pd, const void *uaddr, bool write)
+{
+  uint32_t *pte;
+  uint32_t required = PTE_P | PTE_U | (write ? PTE_W : 0);
+
+  if (pd == NULL || uaddr == NULL || !is_user_vaddr (uaddr))
+    return NULL;
+  pte = lookup_page (pd, uaddr, false);
+  if (pte == NULL || (*pte & required) != required)
+    return NULL;
+  return pte_get_page (*pte) + pg_ofs (uaddr);
+}
+
 /* Marks user virtual page UPAGE "not present" in page
    directory PD.  Later accesses to the page will fault.  Other
    bits in the page table entry are preserved.

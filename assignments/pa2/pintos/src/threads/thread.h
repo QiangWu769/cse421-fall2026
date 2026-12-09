@@ -19,6 +19,11 @@ enum thread_status
 typedef int tid_t;
 #define TID_ERROR ((tid_t) -1)          /* Error value for tid_t. */
 
+#ifdef USERPROG
+struct child_status;
+struct file;
+#endif
+
 /* Thread priorities. */
 #define PRI_MIN 0                       /* Lowest priority. */
 #define PRI_DEFAULT 31                  /* Default priority. */
@@ -96,6 +101,14 @@ struct thread
 #ifdef USERPROG
     /* Owned by userprog/process.c. */
     uint32_t *pagedir;                  /* Page directory. */
+    struct list children;               /* Direct children not yet waited on. */
+    struct child_status *own_status;     /* Shared status owned by this child. */
+    struct list open_files;             /* Process-local file descriptors. */
+    int64_t next_fd;                    /* Next descriptor, checked before cast. */
+    struct file *executable;            /* Retained deny-write handle. */
+    char *process_name;                 /* Full name without arguments. */
+    int exit_status;                   /* -1 until a normal exit. */
+    bool is_user_process;
 #endif
 
     /* Owned by thread.c. */

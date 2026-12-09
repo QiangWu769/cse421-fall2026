@@ -3,6 +3,11 @@
 Prepared November 13, 2026; wording revised November 21, 2026. This is a review
 of the planned design, not an implementation test report.
 
+This is the historical proposal review. The source `DESIGNDOC` was later
+updated to the completed implementation; see [IMPLEMENTATION-REPORT.md](IMPLEMENTATION-REPORT.md)
+for the December 9 code and test record. The submitted-format proposal PDF
+is retained separately.
+
 - All 15 original questions from `doc/userprog.tmpl` are preserved in full and
   answered in the course-path `src/threads/DESIGNDOC`.
 - The eight-page PDF uses the original monospaced template layout. Every source

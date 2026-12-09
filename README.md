@@ -21,14 +21,16 @@ See [DEADLINES.md](DEADLINES.md) for requirements and checklists, and [deadlines
 
 ## Project 2: User Programs
 
-Project 2 is independent of Project 1 and uses a separate source tree under `assignments/pa2/pintos/`. Its design proposal was prepared on **November 13, 2026** and revised for shorter, clearer wording on **November 21**. It keeps the original `userprog.tmpl` format and **15 required answers: A1-A4 and B1-B11**. Implementation has not started and no Project 2 test results are claimed. See the [PA2 guide](assignments/pa2/README.md) and [design proposal PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf).
+Project 2 is implemented in the separate source tree under `assignments/pa2/pintos/`. The December 9 implementation includes argument passing, all 13 system calls, checked user-memory access, parent/child synchronization and cleanup, per-process file descriptors, filesystem locking, and executable write denial. All 80 full-suite tests and six supplemental groups passed. The actual source archive was independently extracted, rebuilt and passed all 80 tests again. See the [PA2 guide](assignments/pa2/README.md) and [implementation report](assignments/pa2/reports/IMPLEMENTATION-REPORT.md).
 
 | Deliverable | Deadline in America/New_York | Weight within Project 2 | Platform | Status |
 |---|---|---:|---|---|
-| PA2 design document | November 23, 2026 at 23:59 EST | 10% | UBLearns, PDF | Eight-page proposal; wording revised November 21; submission unconfirmed |
-| PA2 complete source tree | December 11, 2026 at 23:59 EST | 90% | Course Autolab | Implementation not started; tests not run |
+| PA2 design document | November 23, 2026 at 23:59 EST | 10% | UBLearns, PDF | Earlier eight-page proposal retained; submission unconfirmed |
+| PA2 complete source tree | December 11, 2026 at 23:59 EST | 90% | Course Autolab | Implemented December 9; 80/80 tests, 6/6 supplemental groups and archive rebuild verified; submission unconfirmed |
 
-The assignment explicitly gives November 23 for the design PDF, although it also calls that deadline "three weeks before" the source deadline. The schedule follows the explicit date. The implementation requires argument passing, safe user-memory access, 13 system calls, parent/child synchronization and cleanup, file-system synchronization, and executable write denial. Its **76 official tests** comprise 28 functionality, 34 robustness, one no-VM, and 13 base-file-system tests.
+The complete-source deliverable is [pa2.tar.gz](assignments/pa2/submissions/pa2.tar.gz), with [SHA256SUMS](assignments/pa2/submissions/SHA256SUMS); it was checked against the cleaned source, independently extracted, rebuilt and passed all 80 tests again. The source [DESIGNDOC](assignments/pa2/pintos/src/threads/DESIGNDOC) describes the implementation. The retained [eight-page PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf) is the earlier proposal, prepared November 13 and revised November 21, and has not been regenerated for the completed code.
+
+The original design deadline is November 23; the assignment's separate "three weeks before" wording does not match the December 11 source deadline. The full `make check` suite contains **80 tests**, of which **76 are in the grading rubrics**: 28 functionality, 34 robustness, one no-VM, and 13 base-file-system tests. Six supplemental groups cover additional edge cases; they are not rubric tests. All **80/80 full-suite cases** and **6/6 supplemental groups** passed locally. `make grade` reported **100% of the local implementation rubric**; this is not an Autolab grade or a confirmed overall project score.
 
 ## Phase 1 progress
 
@@ -84,7 +86,7 @@ assignments/pa1/
     ├── phase2/pa1-phase2.tar.gz       # Retained Phase 2 source archive
     └── phase3/pa1-phase3.tar.gz       # Verified complete Project 1 source archive
 scripts/                              # Repository helper scripts
-assignments/pa2/                      # Independent PA2 source and design proposal
+assignments/pa2/                      # PA2 implementation, design records, and source archive
 deadlines.json                        # Structured deadlines
 DEADLINES.md                          # Requirements and checklists
 ```
