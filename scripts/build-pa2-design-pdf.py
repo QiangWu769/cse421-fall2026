@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Project 2 design proposal in the original template format; requires ReportLab."""
+"""Render the revised Project 2 design in the original template format."""
 from pathlib import Path
 import re
 
@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assignments/pa2/pintos/src/threads/DESIGNDOC'
-OUTPUT = ROOT / 'assignments/pa2/design/PA2-DESIGNDOC.pdf'
+OUTPUT = ROOT / 'assignments/pa2/design/PA2-DESIGNDOC-REVISED.pdf'
 
 raw = SOURCE.read_text()
 raw = re.split(r'^\s*SURVEY QUESTIONS\s*$', raw, maxsplit=1, flags=re.M)[0]
@@ -61,9 +61,9 @@ OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 doc = SimpleDocTemplate(str(OUTPUT), pagesize=letter,
                         leftMargin=45, rightMargin=45,
                         topMargin=42, bottomMargin=45,
-                        title='CSE 421/521 Project 2 Design Proposal',
+                        title='CSE 421/521 Project 2 Revised Design Document',
                         author='Qiang Wu; Mohammad Sahir; Siraat Mustafa',
-                        subject='Project 2 proposed design in the original userprog template',
+                        subject='Completed Project 2 implementation in the original userprog template',
                         creator='CSE 421/521 Project 2')
 doc.build(story, canvasmaker=NumberedCanvas)
 print(OUTPUT)

@@ -34,9 +34,10 @@ struct process_start
 command_page: Kernel copy of the command line, limited to one page.
 status: Shared load and exit record.
 
-An argc-entry heap array holds tokens, then their user-stack addresses.
-The child frees the array, command page, and startup record before
-entering user mode or on failure. Large arrays stay off the kernel stack.
+We allocate one pointer per argument on the heap. The array holds tokens
+first, then their user-stack addresses. The child frees it, the command
+page, and the startup record before entering user mode or on failure.
+This keeps large arrays off the kernel stack.
 
 ---- ALGORITHMS ----
 
@@ -155,6 +156,13 @@ struct lock filesys_lock;
 
 filesys_lock: Serializes filesystem calls and executable loading.
 
+Static array inside syscall_handler() in userprog/syscall.c:
+
+static const uint8_t arg_counts[] =
+  {0, 1, 1, 1, 2, 1, 1, 1, 3, 3, 2, 1, 1};
+
+arg_counts: Number of stack arguments for each supported system call.
+
 init_thread() initializes the lists, pointers, counter, exit status, and
 user-process flag before the thread becomes ready. Shared records and
 FD nodes use heap storage.
@@ -235,21 +243,22 @@ two lookups.
 >> and how it interacts with process termination.
 
 process_wait(pid) searches the caller's direct-child list. A missing
-record returns -1. Remove a matching record before waiting so a second
-wait on the same child fails.
+record returns -1. It removes a matching record before waiting, so a
+second wait on the same child fails.
 
-Keep the parent's reference while waiting on exit_done. After waking,
-read exit_status, drop the reference, and return the result. The user
-wait call and the initial kernel thread use process_wait().
+The parent keeps its reference while waiting on exit_done. After waking,
+it reads exit_status, drops the reference, and returns the result. The
+user wait call and the initial kernel thread use process_wait().
 
 The child closes its files and destroys its address space before storing
 its result and signaling exit_done. An earlier signal is saved, so waiting
 after exit does not block. The scheduler frees the thread page; the
 parent retains only the status record.
 
-exit(status) stores the supplied result; exceptions use -1. Print the
-full program name without arguments once as "%s: exit(%d)\n" before
-freeing the name. Kernel threads and halt() print no such message.
+exit(status) stores the supplied result; exceptions use -1. The exit
+path prints the full program name without arguments once as
+"%s: exit(%d)\n" before freeing the name. Kernel threads and halt()
+print no such message.
 
 >> B6: Any access to user program memory at a user-specified address
 >> can fail due to a bad pointer value.  Such accesses must cause the
@@ -276,7 +285,7 @@ kernel page, reads into it under filesys_lock, and unlocks before copying
 to the user buffer. If that copy fails, free the page before exit(-1).
 Normal returns and allocation failures also pass through cleanup.
 
-create() rejects sizes above INT_MAX minus the sector-rounding margin;
+create() rejects sizes that could overflow when rounded to a sector.
 seek() ignores positions above INT_MAX before signed off_t conversion.
 For invalid descriptors, read(), write(), and filesize() return -1,
 tell() returns (unsigned) -1, and close() and seek() do nothing.
@@ -334,12 +343,12 @@ Removing the record at wait enforces one wait per direct child. B7
 covers failed loads and thread creation.
 
 Before signaling exit_done, the child closes files, releases its own
-child records, and destroys its address space. Clear pagedir, activate
-the kernel directory, then destroy the old directory. Keep the child's
-status reference until its semaphore calls return.
+child records, and destroys its address space. It clears pagedir,
+activates the kernel directory, then destroys the old directory. The
+child keeps its status reference until its semaphore calls return.
 
-Never hold ref_lock during file operations, semaphore waits, or free().
-Never hold filesys_lock while waiting for a child to load or exit.
+ref_lock is released before file operations, semaphore waits, or free().
+filesys_lock is released before waiting for a child to load or exit.
 
 ---- RATIONALE ----
 
@@ -350,9 +359,10 @@ Checking mappings before copying gives each failure a normal cleanup
 path, without kernel page-fault recovery. Checking PTE_W also prevents
 copy-out through a kernel alias from changing read-only user memory.
 
-The extra page checks cost time but need no cached-translation array.
-They are safe while mappings remain stable. Later VM work would need
-frame pinning or similar protection around blocking I/O.
+We check the pages again instead of saving the translated addresses.
+This costs extra lookups but is safe while mappings remain stable.
+Later VM work would need frame pinning or similar protection around
+blocking I/O.
 
 >> B10: What advantages or disadvantages can you see to your design
 >> for file descriptors?

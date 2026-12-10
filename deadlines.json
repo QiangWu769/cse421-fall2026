@@ -150,9 +150,9 @@
       "due_utc": "2026-11-24T04:59:00Z",
       "project_weight_percent": 10,
       "platform": "UBLearns",
-      "status": "proposal_prepared",
+      "status": "revised_prepared",
       "submission_status": "unconfirmed",
-      "pdf_path": "assignments/pa2/design/PA2-DESIGNDOC.pdf",
+      "pdf_path": "assignments/pa2/design/PA2-DESIGNDOC-REVISED.pdf",
       "source_document_path": "assignments/pa2/pintos/src/threads/DESIGNDOC",
       "template": "userprog.tmpl",
       "required_questions": 15,
@@ -160,14 +160,18 @@
         "A1-A4",
         "B1-B11"
       ],
-      "document_note": "The eight-page original-template PDF is the earlier design proposal prepared November 13 and revised November 21. It is retained unchanged. The editable source DESIGNDOC was updated for the December 9 implementation; the PDF has not been regenerated. The original November 23 design deadline and unconfirmed UBLearns submission status are retained.",
-      "prepared_date": "2026-11-13",
-      "revised_date": "2026-11-21",
-      "pages": 8,
+      "document_note": "The revised original-template PDF was prepared December 10 for the final implementation and answers all 15 questions. The eight-page proposal prepared November 13 and revised November 21 is retained separately. The current source DESIGNDOC received documentation-only clarifications after December 9 testing; kernel code and the verified source archive are unchanged. Original and revised PDF submissions remain unconfirmed. No separate revision deadline has been supplied.",
+      "prepared_date": "2026-12-10",
+      "revised_date": "2026-12-10",
       "pdf_format": "original_template",
-      "document_role": "preimplementation_design_proposal",
+      "document_role": "final_implementation_design",
       "current_source_document_role": "implementation_design",
-      "source_document_updated_date": "2026-12-09"
+      "source_document_updated_date": "2026-12-10",
+      "proposal_pdf_path": "assignments/pa2/design/PA2-DESIGNDOC.pdf",
+      "proposal_prepared_date": "2026-11-13",
+      "proposal_revised_date": "2026-11-21",
+      "proposal_pages": 8,
+      "pages": 8
     },
     {
       "id": "pa2-source",
@@ -228,7 +232,8 @@
         "graded_tests_passed": 76,
         "local_rubric_percent": 100,
         "compiler": "GCC 7.5.0",
-        "simulator": "Bochs 2.6.11"
+        "simulator": "Bochs 2.6.11",
+        "source_match_scope": "All 624 regular files matched the cleaned source at packaging time on December 9. The current DESIGNDOC later received documentation-only clarifications December 10; kernel code and this verified archive are unchanged."
       }
     }
   ]

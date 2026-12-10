@@ -17,10 +17,14 @@ are complete. No Autolab submission or platform grade is recorded.
 - Executable write denial through process exit, complete normal/failure cleanup,
   and exactly one full-name termination message for a user process.
 
-Changes are confined to nine existing C/header files and the source `DESIGNDOC`.
-The official tests and filesystem implementation are unchanged. The source
-document now describes the implementation. The earlier eight-page design PDF
-is retained as the proposal prepared before coding.
+The December 9 implementation changes nine existing C/header files and the
+source `DESIGNDOC`. The official tests and filesystem implementation are
+unchanged. The [eight-page revised design PDF](../design/PA2-DESIGNDOC-REVISED.pdf), prepared
+December 10 in the original template, describes the final implementation and
+includes later documentation-only clarifications in the current source
+`DESIGNDOC`. Kernel code and the tested source archive are unchanged. The
+[earlier eight-page PDF](../design/PA2-DESIGNDOC.pdf) remains the proposal
+prepared before coding. PDF submissions are unconfirmed.
 
 ## Course tests
 
@@ -56,7 +60,9 @@ additional grading tests, and they are excluded from the source archive.
 ## Submission package
 
 The [complete source archive](../submissions/pa2.tar.gz) contains the cleaned
-`src/` tree and updated `src/threads/DESIGNDOC`.
+December 9 `src/` tree and its implementation `src/threads/DESIGNDOC`. The
+current source document received documentation-only clarifications December 10;
+the verified archive is retained unchanged.
 
 - Regular files: **624**.
 - Size: **267,437 bytes**.
@@ -64,7 +70,8 @@ The [complete source archive](../submissions/pa2.tar.gz) contains the cleaned
 - [Checksum file](../submissions/SHA256SUMS).
 
 Every archived file was compared byte-for-byte with the cleaned production
-source. The actual archive was then extracted into an isolated container,
+source at packaging time on December 9. The actual archive was then extracted
+into an isolated container,
 rebuilt with GCC 7.5.0, and passed all **80 tests again** on Bochs 2.6.11.
 The extracted build also returned 100.0% in the local implementation rubric.
 See the [archive test results](verification/archive-tests.txt),

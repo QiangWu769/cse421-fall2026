@@ -1,6 +1,6 @@
 # Deadlines and Submission Checklists
 
-Based on the supplied CSE 421/521 Fall 2026 Project 1 and Project 2 assignment and submission instructions. Last updated: **2026-12-09**.
+Based on the supplied CSE 421/521 Fall 2026 Project 1 and Project 2 assignment and submission instructions. Last updated: **2026-12-10**.
 
 **Time zone:** the Phase 1 Autolab screenshot confirms EDT (UTC-04:00). Remaining deadlines use Buffalo's **America/New_York** local time. Every deadline below is in 2026 at **23:59**. Official course announcements and platform instructions take precedence; update this file and [deadlines.json](deadlines.json) if the course publishes changes.
 
@@ -21,7 +21,7 @@ Project 2 has a separate grading scale: **10% design document and 90% implementa
 
 | Project 2 deliverable | Deadline in America/New_York | Weight within Project 2 | Format and platform | Status |
 |---|---|---:|---|---|
-| Design document | 2026-11-23 23:59 EST | 10% | PDF, UBLearns | Eight-page proposal; wording revised November 21; submission unconfirmed |
+| Design document | 2026-11-23 23:59 EST | 10% | PDF, UBLearns | Revised implementation PDF prepared December 10; earlier proposal retained; submission unconfirmed |
 | Complete source tree | 2026-12-11 23:59 EST | 90% | Complete source tree, course Autolab | Implemented December 9; 80/80, 6/6 and archive rebuild verified; submission unconfirmed |
 
 ## Phase 1: Alarm Clock
@@ -191,7 +191,7 @@ See [PHASE3-REPORT.md](assignments/pa1/reports/PHASE3-REPORT.md) for individual 
 
 **Complete source due December 11 at 23:59 EST | 90% | Course Autolab**
 
-Project 2 is independent of Project 1. Work is kept in the separate [PA2 directory](assignments/pa2/README.md). The eight-page [design proposal PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf), prepared November 13 and revised November 21, is retained as the earlier proposal. The source [DESIGNDOC](assignments/pa2/pintos/src/threads/DESIGNDOC) is updated for the December 9 implementation and covers all 15 original questions. Compilation and most implementation work belong in `userprog/`.
+Project 2 is independent of Project 1. Work is kept in the separate [PA2 directory](assignments/pa2/README.md). The [eight-page revised design PDF](assignments/pa2/design/PA2-DESIGNDOC-REVISED.pdf), prepared December 10 in the original template, is the final implementation design and covers all 15 questions. It follows the current source [DESIGNDOC](assignments/pa2/pintos/src/threads/DESIGNDOC). The eight-page [proposal PDF](assignments/pa2/design/PA2-DESIGNDOC.pdf), prepared November 13 and revised November 21, is retained separately. Documentation-only clarifications made December 10 do not change the kernel code or verified December 9 source archive. Compilation and most implementation work belong in `userprog/`.
 
 The assignment's explicit design deadline is November 23; its less specific "three weeks before" wording does not match the December 11 source deadline. No replacement date has been supplied. Both deadlines use EST (UTC-05:00): November 24 at 04:59 UTC for the PDF and December 12 at 04:59 UTC for source.
 
@@ -207,7 +207,8 @@ Required implementation:
 Preparation and submission checklist:
 
 - [x] Prepare and review the 15-answer design proposal in the original template format.
-- [ ] Confirm the design PDF submission through UBLearns before November 23 at 23:59 EST.
+- [x] Prepare the revised implementation design PDF in the same template on December 10.
+- [ ] Confirm the original design PDF submission through UBLearns and any required revised-PDF submission. No separate revision deadline has been supplied.
 - [x] Implement all 13 system calls, argument passing, memory checks, process lifecycle, and file protection.
 - [x] Pass all 80 full-suite cases and all six supplemental groups; local `make grade` reports 100%.
 - [x] Clean and package the complete source tree; independently extract, rebuild and pass all 80 tests again.

@@ -4,7 +4,7 @@ CSE 421/521 Operating Systems, Fall 2026. Implemented December 9, 2026.
 
 | Deliverable | Deadline, America/New_York | Weight | Status |
 |---|---|---|---|
-| Design document PDF | November 23, 2026, 23:59 EST | 10% | Earlier proposal retained; UBLearns submission unconfirmed |
+| Design document PDF | November 23, 2026, 23:59 EST | 10% | Revised implementation PDF prepared December 10; UBLearns submission unconfirmed |
 | Complete source tree | December 11, 2026, 23:59 EST | 90% | Implemented; 80/80, 6/6 and archive rebuild verified; submission unconfirmed |
 
 The supplied assignment's explicit November 23 design deadline is retained.
@@ -14,8 +14,10 @@ date has been supplied.
 ## Complete source deliverable
 
 Use [pa2.tar.gz](submissions/pa2.tar.gz) with its [SHA256SUMS](submissions/SHA256SUMS).
-The archive contains the complete cleaned `src/` tree, including the current
-`src/threads/DESIGNDOC`. All 624 regular files match the cleaned source. The actual
+The archive contains the complete cleaned December 9 `src/` tree, including its
+`src/threads/DESIGNDOC`. All 624 regular files matched the cleaned source at
+packaging time. The current document received documentation-only clarifications
+on December 10; kernel code and the verified archive are unchanged. The actual
 archive was independently extracted, rebuilt and passed all 80 tests again. See
 the [implementation report](reports/IMPLEMENTATION-REPORT.md) for the results.
 GitHub storage and local tests do not constitute an Autolab submission.
@@ -67,17 +69,20 @@ the extracted archive before submitting it.
 
 ## Design documentation
 
-The editable [DESIGNDOC](pintos/src/threads/DESIGNDOC) now describes the completed
-implementation and answers all 15 original questions, A1-A4 and B1-B11. The course
-assignment specifies this source-tree location. The original
+The [eight-page revised design PDF](design/PA2-DESIGNDOC-REVISED.pdf), prepared December 10,
+is the final implementation design. It uses the original template and the
+current editable [DESIGNDOC](pintos/src/threads/DESIGNDOC), with all 15 questions,
+A1-A4 and B1-B11, answered for the completed code. The course assignment
+specifies this source-tree location. The original
 [userprog.tmpl](pintos/doc/userprog.tmpl) remains available for comparison.
 
-The retained [eight-page PDF](design/PA2-DESIGNDOC.pdf) is the earlier design
-proposal prepared November 13 and revised November 21. It has not been
-regenerated for the completed code. Its UBLearns submission remains unconfirmed.
-The [design review](reports/DESIGN-REVIEW.md) is a historical proposal review;
-the new [implementation report](reports/IMPLEMENTATION-REPORT.md) records
-implementation verification.
+The retained [eight-page proposal](design/PA2-DESIGNDOC.pdf) was prepared
+November 13 and revised November 21. It is a separate historical version.
+Original and revised PDF submissions remain unconfirmed; no separate revised
+PDF deadline has been supplied. The [design review](reports/DESIGN-REVIEW.md)
+reviews the proposal; the [implementation report](reports/IMPLEMENTATION-REPORT.md)
+records implementation verification. The December 10 document clarifications
+do not change the kernel code or the tested December 9 source archive.
 
 ## Source baseline and environment
 
@@ -106,4 +111,4 @@ and `make grade` from its `build/` directory.
 - [x] Pass all 80 full-suite cases and all six supplemental groups; record local `make grade` at 100%.
 - [x] Extract the actual archive, rebuild it, pass all 80 tests again, and record the checksum and results.
 - [ ] Confirm the correct Project 2 Autolab group and submit the archive by December 11 at 23:59 EST.
-- [ ] Retain the grading feedback and confirm the earlier design-PDF submission.
+- [ ] Retain the grading feedback, confirm the earlier design-PDF submission, and submit the revised PDF if required by the course.
