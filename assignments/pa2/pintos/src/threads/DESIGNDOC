@@ -58,11 +58,12 @@ Before allocating the pointer array or writing the stack, check:
 The total includes strings, alignment, argument pointers, NULL, argv,
 argc, and the fake return address. It sets the argument-count limit.
 
-Tokenize once with strtok_r(command_page, " ", &save_ptr). Copy strings
-in reverse order, saving each user address in the array. Push padding,
-NULL, argument addresses in reverse order, argv, argc, and a zero return
-address. This leaves argv[0] pointing to the program name. Check each
-stack-pointer decrement against the bottom of the allocated page.
+We tokenize the command with strtok_r(command_page, " ", &save_ptr),
+then copy strings in reverse order and save their user addresses in
+the array. We push padding, NULL, the argument addresses in reverse
+order, argv, argc, and a zero return address. This leaves argv[0]
+pointing to the program name. Each stack-pointer decrement is checked
+against the bottom of the allocated page.
 
 ---- RATIONALE ----
 
@@ -107,7 +108,7 @@ struct child_status
     struct list_elem elem;
   };
 
-pid: Child ID, set before reporting loading.
+pid: Child ID, assigned before the load result is signaled.
 load_ok: Whether ELF and stack setup succeeded.
 load_reported: Whether loading has been reported.
 exit_status: Result returned by wait; initially -1.
@@ -205,9 +206,9 @@ uses memcpy through that alias. copy_string() checks each page and stops
 at NUL or its one-page length limit.
 
 read() and write() check the whole buffer before I/O, then allocate a
-page-sized kernel bounce buffer for file transfers. Hold filesys_lock
-only during filesystem calls; copy user data and wait for keyboard input
-outside it.
+page-sized kernel bounce buffer for file transfers. The code holds
+filesys_lock only during filesystem calls. It copies user data and
+waits for keyboard input without holding the lock.
 For small console writes, copy the whole message and call putbuf() once,
 even if the source spans two pages. Larger writes can use bounded chunks.
 Descriptor zero uses input_getc(); descriptor one uses the console.
@@ -236,8 +237,8 @@ checked in the same lookup. A zero-byte buffer needs none.
 
 Keeping the first pass's translations could reduce the count to one or
 two. We repeat the checks to avoid storing translations for a large
-buffer. A single pass that checks each byte instead would need 4,096 or
-two lookups.
+buffer. Checking each byte separately would take 4,096 lookups for a
+page of data, or two lookups for two bytes.
 
 >> B5: Briefly describe your implementation of the "wait" system call
 >> and how it interacts with process termination.
@@ -282,7 +283,8 @@ String copying precedes filesystem locks and FD-node allocation.
 
 For example, read() checks its descriptor and destination, allocates a
 kernel page, reads into it under filesys_lock, and unlocks before copying
-to the user buffer. If that copy fails, free the page before exit(-1).
+to the user buffer. If the copy fails, the handler frees the page and
+terminates the process with status -1.
 Normal returns and allocation failures also pass through cleanup.
 
 create() rejects sizes that could overflow when rounded to a sector.
@@ -306,14 +308,15 @@ one reference for each owner, and adds the status to the parent's list.
 Creation failure unlinks and directly frees both records and the command
 page, because no child exists to release the reserved reference.
 
-The child sets pid from thread_tid() before reporting loading. load()
-holds filesys_lock while opening the executable, denying writes, reading
-ELF segments, checking the mapped entry address, and mapping the stack.
+The child sets pid to thread_tid() before reporting whether loading
+succeeded. load() holds filesys_lock while opening the executable,
+denying writes, reading ELF segments, checking the mapped entry address,
+and mapping the stack.
 The child then constructs argv. Only after both steps succeed does it
 set load_ok and load_reported and signal load_done. The executable stays
 open until cleanup; file_close() releases its deny-write claim.
 
-Failure enters process_exit(), which frees resources and signals
+If loading fails, process_exit() frees resources and signals
 exit_done before reporting load_ok=false through load_done. A child that
 has not reported loading sets load_reported before that signal. The
 parent waits for load_done, returns the pid on success, or removes the
@@ -336,7 +339,8 @@ owner uses it after dropping its reference.
     P waits first:  P sleeps on exit_done; C cleans up and signals.
     C exits first: C leaves a stored signal for P's later wait.
     P exits first: P drops its reference; C later frees the record.
-    C then P exit: P frees the record during its own cleanup.
+    C exits first; P later exits without waiting:
+        P frees the record during its own cleanup.
 
 Children hold no parent-thread pointer and are not adopted.
 Removing the record at wait enforces one wait per direct child. B7
@@ -367,10 +371,10 @@ blocking I/O.
 >> B10: What advantages or disadvantages can you see to your design
 >> for file descriptors?
 
-A list uses space only for open files and has no small fixed capacity.
-Entries are easy to close and free; separate handles keep independent
-offsets. Lookup takes linear time. A table would be faster but would
-need a capacity limit or resizing.
+We allocate one list entry per open file instead of reserving a
+fixed-size descriptor table. Entries are easy to close and free;
+separate handles keep independent offsets. Lookup takes linear time.
+A table would be faster but would need a capacity limit or resizing.
 
 Closed numbers are not reused. If the wide counter exceeds INT_MAX,
 open() fails rather than wrapping.

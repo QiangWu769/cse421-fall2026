@@ -160,13 +160,13 @@
         "A1-A4",
         "B1-B11"
       ],
-      "document_note": "The revised original-template PDF was prepared December 10 for the final implementation and answers all 15 questions. The eight-page proposal prepared November 13 and revised November 21 is retained separately. The current source DESIGNDOC received documentation-only clarifications after December 9 testing; kernel code and the verified source archive are unchanged. Original and revised PDF submissions remain unconfirmed. No separate revision deadline has been supplied.",
+      "document_note": "The revised original-template PDF was prepared December 10 for the final implementation, with wording revised December 11. It answers all 15 questions and follows the current source DESIGNDOC. The eight-page proposal prepared November 13 and revised November 21 is retained separately. Documentation-only clarifications made December 10 and 11 do not change the kernel code or verified December 9 archive. Original and revised PDF submissions remain unconfirmed. No separate revision deadline has been supplied.",
       "prepared_date": "2026-12-10",
-      "revised_date": "2026-12-10",
+      "revised_date": "2026-12-11",
       "pdf_format": "original_template",
       "document_role": "final_implementation_design",
       "current_source_document_role": "implementation_design",
-      "source_document_updated_date": "2026-12-10",
+      "source_document_updated_date": "2026-12-11",
       "proposal_pdf_path": "assignments/pa2/design/PA2-DESIGNDOC.pdf",
       "proposal_prepared_date": "2026-11-13",
       "proposal_revised_date": "2026-11-21",
@@ -233,7 +233,7 @@
         "local_rubric_percent": 100,
         "compiler": "GCC 7.5.0",
         "simulator": "Bochs 2.6.11",
-        "source_match_scope": "All 624 regular files matched the cleaned source at packaging time on December 9. The current DESIGNDOC later received documentation-only clarifications December 10; kernel code and this verified archive are unchanged."
+        "source_match_scope": "All 624 regular files matched the cleaned source at packaging time on December 9. The current DESIGNDOC later received documentation-only clarifications December 10 and 11; kernel code and this verified archive are unchanged."
       }
     }
   ]

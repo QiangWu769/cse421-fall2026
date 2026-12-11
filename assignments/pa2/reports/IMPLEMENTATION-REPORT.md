@@ -20,8 +20,9 @@ are complete. No Autolab submission or platform grade is recorded.
 The December 9 implementation changes nine existing C/header files and the
 source `DESIGNDOC`. The official tests and filesystem implementation are
 unchanged. The [eight-page revised design PDF](../design/PA2-DESIGNDOC-REVISED.pdf), prepared
-December 10 in the original template, describes the final implementation and
-includes later documentation-only clarifications in the current source
+December 10 with wording revised December 11, uses the original template,
+describes the final implementation, and includes the December 10 and 11
+documentation-only clarifications in the current source
 `DESIGNDOC`. Kernel code and the tested source archive are unchanged. The
 [earlier eight-page PDF](../design/PA2-DESIGNDOC.pdf) remains the proposal
 prepared before coding. PDF submissions are unconfirmed.
@@ -61,7 +62,7 @@ additional grading tests, and they are excluded from the source archive.
 
 The [complete source archive](../submissions/pa2.tar.gz) contains the cleaned
 December 9 `src/` tree and its implementation `src/threads/DESIGNDOC`. The
-current source document received documentation-only clarifications December 10;
+current source document received documentation-only clarifications December 10 and 11;
 the verified archive is retained unchanged.
 
 - Regular files: **624**.

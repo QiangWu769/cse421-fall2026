@@ -4,7 +4,7 @@ CSE 421/521 Operating Systems, Fall 2026. Implemented December 9, 2026.
 
 | Deliverable | Deadline, America/New_York | Weight | Status |
 |---|---|---|---|
-| Design document PDF | November 23, 2026, 23:59 EST | 10% | Revised implementation PDF prepared December 10; UBLearns submission unconfirmed |
+| Design document PDF | November 23, 2026, 23:59 EST | 10% | Implementation PDF prepared December 10; wording revised December 11; UBLearns submission unconfirmed |
 | Complete source tree | December 11, 2026, 23:59 EST | 90% | Implemented; 80/80, 6/6 and archive rebuild verified; submission unconfirmed |
 
 The supplied assignment's explicit November 23 design deadline is retained.
@@ -17,7 +17,7 @@ Use [pa2.tar.gz](submissions/pa2.tar.gz) with its [SHA256SUMS](submissions/SHA25
 The archive contains the complete cleaned December 9 `src/` tree, including its
 `src/threads/DESIGNDOC`. All 624 regular files matched the cleaned source at
 packaging time. The current document received documentation-only clarifications
-on December 10; kernel code and the verified archive are unchanged. The actual
+on December 10 and 11; kernel code and the verified archive are unchanged. The actual
 archive was independently extracted, rebuilt and passed all 80 tests again. See
 the [implementation report](reports/IMPLEMENTATION-REPORT.md) for the results.
 GitHub storage and local tests do not constitute an Autolab submission.
@@ -69,8 +69,8 @@ the extracted archive before submitting it.
 
 ## Design documentation
 
-The [eight-page revised design PDF](design/PA2-DESIGNDOC-REVISED.pdf), prepared December 10,
-is the final implementation design. It uses the original template and the
+The [eight-page revised design PDF](design/PA2-DESIGNDOC-REVISED.pdf), prepared December 10
+with wording revised December 11, is the final implementation design. It uses the original template and the
 current editable [DESIGNDOC](pintos/src/threads/DESIGNDOC), with all 15 questions,
 A1-A4 and B1-B11, answered for the completed code. The course assignment
 specifies this source-tree location. The original
@@ -81,7 +81,7 @@ November 13 and revised November 21. It is a separate historical version.
 Original and revised PDF submissions remain unconfirmed; no separate revised
 PDF deadline has been supplied. The [design review](reports/DESIGN-REVIEW.md)
 reviews the proposal; the [implementation report](reports/IMPLEMENTATION-REPORT.md)
-records implementation verification. The December 10 document clarifications
+records implementation verification. The December 10 and 11 document clarifications
 do not change the kernel code or the tested December 9 source archive.
 
 ## Source baseline and environment
